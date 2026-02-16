@@ -1,0 +1,48 @@
+[
+  {
+    "name": "HelloHttp",
+    "scriptFile": "sermon-notes-function-minimal.dll",
+    "entryPoint": "SermonNotesFunctionMinimal.Functions.HelloHttpFunction.Run",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "req",
+        "direction": "In",
+        "type": "httpTrigger",
+        "authLevel": "Anonymous",
+        "methods": [
+          "get"
+        ],
+        "properties": {}
+      },
+      {
+        "name": "$return",
+        "type": "http",
+        "direction": "Out"
+      }
+    ]
+  },
+  {
+    "name": "HelloQueue",
+    "scriptFile": "sermon-notes-function-minimal.dll",
+    "entryPoint": "SermonNotesFunctionMinimal.Functions.HelloQueueFunction.Run",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "message",
+        "direction": "In",
+        "type": "queueTrigger",
+        "dataType": "String",
+        "queueName": "hello-queue",
+        "connection": "AzureWebJobsStorage",
+        "properties": {}
+      }
+    ]
+  }
+]
